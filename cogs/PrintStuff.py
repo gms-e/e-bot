@@ -269,7 +269,7 @@ class PrintStuff(commands.Cog):
                 await ch.send(files=files)
             await message.delete()
             cnt = await self.oddyspeak(cnt)
-            await ch.send(cnt)
+            await ch.send("[" + cnt + "](https://e)")
         #-----------------------------------notices your non anth---------------------------------#
         if message.channel.id == 1529322436741566526 and message.author.id != self.bot.user.id and not dev:
             await asyncio.sleep(240)
@@ -396,7 +396,10 @@ class PrintStuff(commands.Cog):
             if await usettings.get_falsey_value(message, message.author, "dmtochat"):
                 anon = await self.bot.fetch_channel(841490511390048277)
                 if message.content:
-                    await anon.send(await self.oddyspeak(message.content))
+                    msgAnon = await self.oddyspeak(message.content)
+                    msgAnon = "[" + msgAnon + "](https://e)"
+
+                    await anon.send(msgAnon)
                 if message.attachments:
                     files = [await attachment.to_file() for attachment in message.attachments]
                     await anon.send(files = files)
@@ -1471,7 +1474,7 @@ class PrintStuff(commands.Cog):
         if lotto < 0.000000000000001:
             chat = await self.bot.get_channel(773015468201345027)
             await chat.send(
-                "@everyone BUY A FRICKIN LOTTERY TICKET RIGHT NOW,\n and also don't forget the heart patch <:fennyalove:1466317750732455978>")
+                "@everyone BUY A LOTTERY TICKET OR SOMETHING,\n and also don't forget the heart patch <:fennyalove:1466317750732455978>")
         elif lotto < 0.00000000001:
             await self.printto(f"AIN'T NO WAAAAAYYYYYYYYY we hit the billion chance with {lotto}") #Console server
             thatonemf = await self.bot.fetch_user(405197452833062912)
@@ -2070,8 +2073,7 @@ class PrintStuff(commands.Cog):
                 await ctx.reply(f"Turns out there's {len(overflow)} emojis with that name...\nluckily I can code, pick which one you wanted:", ephemeral=True, view = bview)
             except Exception as e:
                 print(e)
-            finally:
-                return
+            return
 
 
         if emoji:
