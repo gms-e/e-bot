@@ -206,7 +206,7 @@ class VoiceStuff(commands.Cog):
     @commands.hybrid_command(name="whydoihear")
     @app_commands.allowed_installs(guilds=True, users=False)
     @app_commands.allowed_contexts(guilds=True, dms=False, private_channels=False)
-    async def debate(self, ctx):
+    async def whydoihear(self, ctx):
         await self.printto("trying boss")
         try:
             await self.playSong(ctx, "music/LonkPastBoss.mp3", True)
